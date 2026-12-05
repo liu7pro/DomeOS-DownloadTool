@@ -3,6 +3,7 @@
 [![Build](https://github.com/liu7pro/DomeOS-DownloadTool/actions/workflows/build.yml/badge.svg)](https://github.com/liu7pro/DomeOS-DownloadTool/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/liu7pro/DomeOS-DownloadTool)](https://github.com/liu7pro/DomeOS-DownloadTool/releases/latest)
 [![License](https://img.shields.io/github/license/liu7pro/DomeOS-DownloadTool)](LICENSE)
+[![Pages](https://img.shields.io/badge/%E4%BB%8B%E7%BB%8D%E9%A1%B5-GitHub%20Pages-2563eb)](https://liu7pro.github.io/DomeOS-DownloadTool/)
 
 安全、高速、免费的软件与系统镜像下载工具。基于 Python + PySide6 重写的 2.0 版本，针对原版
 「启动慢、滚动卡顿」做了系统性优化，并以标准的 Windows Setup 安装包分发。

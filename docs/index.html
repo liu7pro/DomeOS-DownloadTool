@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomeOS 下载器 — 更快、更轻、更稳的软件下载中心</title>
+<meta name="description" content="DomeOS 下载器：1,994 条软件、42 个分类、32 个系统镜像与 PE 工具，支持 8 连接分段下载与跨重启断点续传。基于 PySide6 全新重构，标准 Windows Setup 安装。">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="app_icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DomeOS 下载器 — 更快、更轻、更稳的软件下载中心">
+<meta property="og:description" content="1,994 条软件、42 个分类、8 连接分段下载、跨重启断点续传。基于 PySide6 重构，启动不再解压 50 MB。">
+<meta property="og:image" content="https://liu7pro.github.io/DomeOS-DownloadTool/screenshots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-2: #0b1220;
+    --panel: rgba(16, 26, 44, .72);
+    --panel-solid: #101a2c;
+    --line: rgba(148, 163, 184, .14);
+    --line-strong: rgba(148, 163, 184, .24);
+    --text: #e8eef9;
+    --muted: #93a4be;
+    --dim: #6b7c96;
+    --blue: #3b82f6;
+    --blue-2: #2563eb;
+    --cyan: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --radius: 16px;
+    --shadow: 0 24px 70px rgba(2, 8, 20, .55);
+    --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; }
+  ::selection { background: rgba(59, 130, 246, .35); color: #fff; }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(37, 99, 235, .28), transparent 62%),
+      radial-gradient(700px 480px at 8% 18%, rgba(56, 189, 248, .12), transparent 60%),
+      radial-gradient(800px 600px at 50% 100%, rgba(29, 78, 216, .12), transparent 65%),
+      var(--bg);
+  }
+  .bg-grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, .055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, .055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(1200px 700px at 50% 0%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(1200px 700px at 50% 0%, #000 20%, transparent 80%);
+  }
+
+  .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(7, 11, 20, .72);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); background: rgba(7, 11, 20, .9); }
+  .nav-inner { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: .2px; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+  .brand small { display: block; font-size: 10px; font-weight: 500; color: var(--dim); letter-spacing: 2px; line-height: 1.1; }
+  .nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .nav-links a {
+    color: var(--muted);
+    font-size: 13.5px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    transition: color .18s ease, background .18s ease;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(148, 163, 184, .09); }
+  .nav .btn { margin-left: 6px; }
+  @media (max-width: 860px) {
+    .nav-links a:not(.nav-gh) { display: none; }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    white-space: nowrap;
+  }
+  .btn svg { flex: none; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(180deg, #3b82f6, #2563eb);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, .38), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn-primary:hover { background: linear-gradient(180deg, #4b8df8, #2f6ff0); box-shadow: 0 14px 36px rgba(37, 99, 235, .48); }
+  .btn-ghost {
+    background: rgba(148, 163, 184, .07);
+    border-color: var(--line-strong);
+    color: #dbe6f6;
+  }
+  .btn-ghost:hover { background: rgba(148, 163, 184, .13); border-color: rgba(148, 163, 184, .38); }
+  .btn-block { width: 100%; }
+  .btn-sm { height: 38px; padding: 0 16px; font-size: 13px; border-radius: 9px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 84px 0 48px; }
+  .hero-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 56px; align-items: center; }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 12px;
+    border: 1px solid rgba(59, 130, 246, .32);
+    border-radius: 999px;
+    background: rgba(37, 99, 235, .11);
+    color: #9cc0ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .4px;
+  }
+  .kicker .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, .16);
+  }
+  h1 {
+    margin: 22px 0 18px;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.14;
+    letter-spacing: -.5px;
+    font-weight: 800;
+  }
+  h1 .grad {
+    background: linear-gradient(100deg, #7cb2ff 0%, #3b82f6 45%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lead { margin: 0 0 30px; color: var(--muted); font-size: 16.5px; max-width: 520px; }
+  .lead strong { color: #d7e5fb; font-weight: 600; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 20px;
+    margin-top: 24px; color: var(--dim); font-size: 12.5px;
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-meta svg { color: #5f7fa8; }
+
+  .hero-visual { position: relative; }
+  .hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 8% -6% -12% -4%;
+    background: radial-gradient(closest-side, rgba(59, 130, 246, .34), transparent 78%);
+    filter: blur(28px);
+    z-index: -1;
+  }
+  .app-frame {
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, .22);
+    background: #0d1524;
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+    overflow: hidden;
+    transform: perspective(1600px) rotateY(-3.5deg) rotateX(1.4deg);
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  }
+  .app-frame:hover { transform: perspective(1600px) rotateY(0) rotateX(0); }
+  .app-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    background: #0a111d;
+    border-bottom: 1px solid rgba(148, 163, 184, .12);
+  }
+  .app-bar i { width: 9px; height: 9px; border-radius: 50%; background: #334155; }
+  .app-bar i:nth-child(1) { background: #f87171; }
+  .app-bar i:nth-child(2) { background: #fbbf24; }
+  .app-bar i:nth-child(3) { background: #34d399; }
+  .app-bar span { margin-left: 10px; color: #64748b; font-size: 11.5px; }
+  .app-frame img { display: block; width: 100%; }
+  .float-chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    border: 1px solid rgba(148, 163, 184, .22);
+    background: rgba(13, 21, 36, .9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(2, 8, 20, .5);
+    font-size: 12px;
+    font-weight: 600;
+    color: #dbe7f8;
+  }
+  .float-chip svg { color: var(--cyan); }
+  .chip-a { left: -26px; bottom: 34px; }
+  .chip-b { right: -14px; top: 52px; }
+  .chip-b svg { color: #4ade80; }
+  @media (max-width: 1080px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    .hero-visual { max-width: 760px; }
+    .app-frame { transform: none; }
+    .chip-a { left: 10px; }
+    .chip-b { right: 4px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { width: calc(100% - 32px); }
+    .hero { padding-top: 56px; }
+    .float-chip { display: none; }
+  }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 34px 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(16, 26, 44, .6), rgba(16, 26, 44, .28));
+    overflow: hidden;
+  }
+  .stat { padding: 22px 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat b { display: block; font-size: 27px; font-weight: 800; letter-spacing: -.4px; line-height: 1.2; }
+  .stat b em { font-style: normal; font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+  .stat span { color: var(--dim); font-size: 12.5px; }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+    .stat:nth-child(4) { border-top: 1px solid var(--line); }
+    .stat:nth-child(1), .stat:nth-child(2) { padding-bottom: 18px; }
+    .stat:nth-child(3), .stat:nth-child(4) { padding-top: 18px; }
+  }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 92px 0 0; }
+  .section-head { max-width: 720px; margin-bottom: 38px; }
+  .eyebrow {
+    display: block;
+    color: #6ea2ff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h2 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.3px; line-height: 1.25; font-weight: 800; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- Features ---------- */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    position: relative;
+    padding: 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(19, 30, 50, .66), rgba(13, 21, 36, .5));
+    overflow: hidden;
+    transition: transform .22s ease, border-color .22s ease, background .22s ease;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(122, 168, 255, .5), transparent);
+    opacity: 0;
+    transition: opacity .22s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(96, 139, 214, .38); background: linear-gradient(180deg, rgba(23, 37, 62, .8), rgba(13, 21, 36, .6)); }
+  .card:hover::after { opacity: 1; }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    margin-bottom: 18px;
+    background: rgba(37, 99, 235, .14);
+    border: 1px solid rgba(59, 130, 246, .24);
+    color: #7cb2ff;
+  }
+  .icon.green { background: rgba(16, 185, 129, .11); border-color: rgba(16, 185, 129, .25); color: #4ade80; }
+  .icon.cyan { background: rgba(56, 189, 248, .1); border-color: rgba(56, 189, 248, .24); color: #67e8f9; }
+  .icon.amber { background: rgba(245, 158, 11, .1); border-color: rgba(245, 158, 11, .24); color: #fcd34d; }
+  .card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+  @media (max-width: 960px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .features { grid-template-columns: 1fr; } }
+
+  /* ---------- Gallery ---------- */
+  .gallery-shell {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(16, 26, 44, .62), rgba(9, 15, 26, .5));
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .shot-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 4px 14px; }
+  .shot-tab {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all .18s ease;
+  }
+  .shot-tab:hover { color: #dbe7f8; background: rgba(148, 163, 184, .08); }
+  .shot-tab[aria-selected="true"] {
+    color: #fff;
+    background: rgba(37, 99, 235, .2);
+    border-color: rgba(59, 130, 246, .38);
+  }
+  .shot-stage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(148, 163, 184, .16); background: #0a111d; }
+  .shot-stage img { display: block; width: 100%; opacity: 1; transition: opacity .2s ease; }
+  .shot-stage img.switching { opacity: 0; }
+  .shot-caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 6px 4px; color: var(--dim); font-size: 12.5px; }
+  .shot-caption strong { color: #cdd9ea; font-weight: 600; }
+  @media (max-width: 600px) {
+    .gallery-shell { padding: 10px; border-radius: 14px; }
+    .shot-caption span:last-child { display: none; }
+  }
+
+  /* ---------- Compare ---------- */
+  .compare {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: rgba(13, 21, 36, .5);
+  }
+  .compare-row { display: grid; grid-template-columns: 180px 1fr 1fr; }
+  .compare-row > div { padding: 17px 22px; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .compare-row:first-child > div { border-top: 0; }
+  .compare-head > div {
+    background: rgba(16, 26, 44, .85);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+  .compare-head > div:nth-child(2) { color: #fca5a5; }
+  .compare-head > div:nth-child(3) { color: #7cb2ff; }
+  .compare-row .label { color: var(--dim); font-size: 12.5px; background: rgba(16, 26, 44, .32); }
+  .compare-row .old { color: #99a8bc; }
+  .compare-row .new { color: #d8e6f8; }
+  .compare-row .new b { color: #6ee7b7; font-weight: 600; }
+  .compare-row .old s { text-decoration-color: rgba(248, 113, 113, .5); }
+  @media (max-width: 760px) {
+    .compare-row { grid-template-columns: 1fr; }
+    .compare-row > div { padding: 13px 18px; }
+    .compare-row .label { padding-bottom: 4px; border-top: 1px solid var(--line); font-weight: 600; color: #7f92ad; }
+    .compare-row .old { border-top: 0; padding-top: 4px; }
+    .compare-row .new { border-top: 0; padding-top: 0; padding-bottom: 15px; }
+    .compare-head { display: none; }
+  }
+
+  /* ---------- Download ---------- */
+  .download-panel {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 48px;
+    align-items: center;
+    padding: 48px;
+    border-radius: 22px;
+    border: 1px solid rgba(59, 130, 246, .24);
+    background:
+      radial-gradient(700px 300px at 12% 0%, rgba(37, 99, 235, .22), transparent 60%),
+      linear-gradient(180deg, rgba(18, 29, 49, .9), rgba(10, 17, 29, .85));
+    box-shadow: var(--shadow);
+  }
+  .download-panel h2 { margin-bottom: 10px; }
+  .download-panel > div > p { margin: 0 0 22px; color: var(--muted); font-size: 14.5px; max-width: 520px; }
+  .reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .reqs li { display: flex; align-items: center; gap: 10px; color: #c3d2e6; font-size: 13.5px; }
+  .reqs svg { color: #4ade80; flex: none; }
+  .dl-card {
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, .2);
+    background: rgba(9, 15, 26, .78);
+    box-shadow: 0 18px 50px rgba(2, 8, 20, .35);
+  }
+  .dl-head { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+  .dl-head img { width: 46px; height: 46px; border-radius: 11px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+  .dl-head strong { display: block; font-size: 15.5px; }
+  .dl-head span { color: var(--dim); font-size: 12px; }
+  .dl-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .dl-meta span { display: block; color: var(--dim); font-size: 11px; }
+  .dl-meta b { font-size: 13px; font-weight: 600; color: #d7e4f5; }
+  .dl-note { margin: 12px 0 0; text-align: center; color: var(--dim); font-size: 11.5px; }
+  .dl-link { display: block; margin-top: 12px; text-align: center; color: #7cb2ff; font-size: 12.5px; }
+  .dl-link:hover { text-decoration: underline; }
+  @media (max-width: 920px) {
+    .download-panel { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 96px; border-top: 1px solid var(--line); background: rgba(7, 11, 20, .6); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 30px 0 38px; color: var(--dim); font-size: 12.5px; }
+  .foot .brand { font-size: 14px; color: #d7e4f5; }
+  .foot .brand img { width: 24px; height: 24px; border-radius: 6px; }
+  .foot-links { margin-left: auto; display: flex; gap: 18px; }
+  .foot-links a:hover { color: #dbe7f8; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .app-frame { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="DomeOS 下载器首页">
+      <img src="app_icon.png" alt="">
+      <span>DomeOS 下载器<small>DOWNLOADTOOL</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#gallery">界面</a>
+      <a href="#compare">对比</a>
+      <a href="#download">下载</a>
+      <a class="nav-gh" href="https://github.com/liu7pro/DomeOS-DownloadTool" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#download">立即下载</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker"><i class="dot"></i> v2.0.0 全新重构 · Windows</span>
+        <h1>更快、更轻<br>的<span class="grad">软件下载中心</span></h1>
+        <p class="lead">
+          1,994 条软件、42 个分类、32 个系统镜像与 PE 工具。
+          基于 PySide6 重构，<strong>启动不再解压 50 MB</strong>，
+          列表只绘制可见行，下载跑满带宽。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="heroDownload" href="https://github.com/liu7pro/DomeOS-DownloadTool/releases/latest">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            下载 Setup 安装包
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/liu7pro/DomeOS-DownloadTool" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            查看源码
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Windows 10/11 x64</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>约 30 MB</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>免费 · 开源 · MIT</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="app-frame">
+          <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>DomeOS 下载器 · 首页</span></div>
+          <img src="screenshots/home.png" alt="DomeOS 下载器首页界面" width="1360" height="860" fetchpriority="high">
+        </div>
+        <div class="float-chip chip-a">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          8 连接分段下载
+        </div>
+        <div class="float-chip chip-b">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          跨重启断点续传
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>1,994</b><span>软件条目</span></div>
+      <div class="stat"><b>42</b><span>软件分类</span></div>
+      <div class="stat"><b>8<em>线程</em></b><span>分段并发下载</span></div>
+      <div class="stat"><b>32</b><span>系统镜像与工具</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="features">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why 2.0</span>
+      <h2>把卡顿留在上一版</h2>
+      <p>针对原版「启动慢、滚动卡、图标加载打满网络」做了系统性重写，每一处都围绕流畅度与稳定性。</p>
+    </div>
+    <div class="features">
+      <article class="card reveal">
+        <div class="icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>秒开，不再解压</h3>
+        <p>从 onefile 单文件改为 onedir + 标准 Setup，安装一次，之后每次启动直接加载，不再把 50 MB 运行时解压到临时目录。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon cyan">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>只画看得见的行</h3>
+        <p>软件列表改为 QListView 虚拟化 + 自绘 delegate，上千个带阴影卡片不再同时创建，滚动稳定不掉帧。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon green">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        </div>
+        <h3>8 连接，跑满带宽</h3>
+        <p>大文件自动分段并发请求、预分配磁盘空间，进度实时汇总；支持暂停、继续、失败重试与清除记录。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon green">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        </div>
+        <h3>关掉也能续传</h3>
+        <p>分段进度与任务状态持久化，暂停或退出程序后重新打开，仍可从断点继续，不用从头再来。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon cyan">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg>
+        </div>
+        <h3>图标异步加载</h3>
+        <p>网络图标最多 6 并发，内存与磁盘双缓存，滚动时不再反复请求与解析，弱网环境也更顺滑。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon amber">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 9 18l-5-5"/><path d="M4 4h16v16H4z"/></svg>
+        </div>
+        <h3>标准 Windows Setup</h3>
+        <p>中文 / English 安装向导，默认按用户安装无需管理员权限，自动创建开始菜单入口与卸载程序。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="gallery">
+    <div class="section-head reveal">
+      <span class="eyebrow">Interface</span>
+      <h2>五个页面，一套清爽的界面</h2>
+      <p>纯代码绘制的原生 Qt 界面，无外部图片依赖，浅色内容区与深色侧边栏保持一致的设计语言。</p>
+    </div>
+    <div class="gallery-shell reveal">
+      <div class="shot-tabs" role="tablist" aria-label="界面截图">
+        <button class="shot-tab" role="tab" aria-selected="true" data-src="screenshots/home.png" data-title="首页" data-desc="快捷入口、热门软件与系统推荐">首页</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="screenshots/software.png" data-title="软件宝库" data-desc="1,994 条软件、42 个分类，实时搜索与筛选">软件宝库</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="screenshots/system.png" data-title="系统下载" data-desc="Windows 官方镜像、Linux 发行版与 PE 工具箱">系统下载</button>
+        <button class="shot-tab" role="tab" aria-selected="false" data-src="screenshots/about.png" data-title="关于软件" data-desc="版本信息、开源许可与反馈渠道">关于</button>
+      </div>
+      <div class="shot-stage">
+        <img id="shotImage" src="screenshots/home.png" alt="DomeOS 下载器界面截图" width="1360" height="860" loading="lazy">
+      </div>
+      <div class="shot-caption">
+        <span><strong id="shotTitle">首页</strong> · <span id="shotDesc">快捷入口、热门软件与系统推荐</span></span>
+        <span>1360 × 860 · 实际界面截图</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="compare">
+    <div class="section-head reveal">
+      <span class="eyebrow">Before / After</span>
+      <h2>同样的功能，完全不同的体验</h2>
+      <p>2.0 保留原版全部下载能力，同时把分发方式、渲染方式与资源加载全部重做。</p>
+    </div>
+    <div class="compare reveal" role="table" aria-label="原版与 2.0 对比">
+      <div class="compare-row compare-head" role="row">
+        <div role="columnheader">对比项</div>
+        <div role="columnheader">原版 · onefile</div>
+        <div role="columnheader">DomeOS 2.0</div>
+      </div>
+      <div class="compare-row" role="row">
+        <div class="label" role="cell">启动方式</div>
+        <div class="old" role="cell"><s>每次启动解压约 50 MB 到临时目录</s></div>
+        <div class="new" role="cell"><b>onedir 安装</b>，启动直接加载</div>
+      </div>
+      <div class="compare-row" role="row">
+        <div class="label" role="cell">软件列表</div>
+        <div class="old" role="cell"><s>上千个带阴影卡片同时创建</s></div>
+        <div class="new" role="cell"><b>虚拟化列表</b>，只绘制可见行</div>
+      </div>
+      <div class="compare-row" role="row">
+        <div class="label" role="cell">图标加载</div>
+        <div class="old" role="cell"><s>大量并发请求，滚动反复解析</s></div>
+        <div class="new" role="cell"><b>6 并发异步</b> + 内存/磁盘双缓存</div>
+      </div>
+      <div class="compare-row" role="row">
+        <div class="label" role="cell">页面切换</div>
+        <div class="old" role="cell"><s>重建控件、过渡动画与阴影</s></div>
+        <div class="new" role="cell"><b>页面常驻</b>，即时切换</div>
+      </div>
+      <div class="compare-row" role="row">
+        <div class="label" role="cell">分发方式</div>
+        <div class="old" role="cell"><s>单个 exe，无安装与卸载</s></div>
+        <div class="new" role="cell"><b>标准 Setup</b>，含卸载程序与开始菜单</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="download">
+    <div class="download-panel reveal">
+      <div>
+        <span class="eyebrow">Download</span>
+        <h2>下载 DomeOS 下载器</h2>
+        <p>双击安装即可使用，默认安装到当前用户目录。安装完成后会自动创建开始菜单入口，也可勾选创建桌面快捷方式。</p>
+        <ul class="reqs">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Windows 10 / 11 x64</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>安装包约 30 MB，按用户安装无需管理员权限</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>开源免费，MIT 许可证</li>
+        </ul>
+      </div>
+      <div class="dl-card">
+        <div class="dl-head">
+          <img src="app_icon.png" alt="DomeOS 下载器图标">
+          <div><strong>DomeOS 下载器</strong><span>Windows Setup 安装包</span></div>
+        </div>
+        <div class="dl-meta">
+          <div><span>版本</span><b id="releaseTag">v2.0.0</b></div>
+          <div><span>大小</span><b id="releaseSize">30 MB</b></div>
+          <div><span>平台</span><b>Windows x64</b></div>
+          <div><span>更新</span><b id="releaseDate">2026-12-05</b></div>
+        </div>
+        <a class="btn btn-primary btn-block" id="downloadBtn" href="https://github.com/liu7pro/DomeOS-DownloadTool/releases/latest">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下载 Setup 安装包
+        </a>
+        <a class="dl-link" href="https://github.com/liu7pro/DomeOS-DownloadTool/releases" target="_blank" rel="noopener">查看全部版本与更新日志</a>
+        <p class="dl-note" id="releaseNote">下载自 GitHub Releases</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="app_icon.png" alt="">DomeOS 下载器</a>
+    <span>© 2026 DomeOS Team · MIT License</span>
+    <div class="foot-links">
+      <a href="https://github.com/liu7pro/DomeOS-DownloadTool" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/liu7pro/DomeOS-DownloadTool/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/liu7pro/DomeOS-DownloadTool/issues" target="_blank" rel="noopener">反馈</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var REPO = "liu7pro/DomeOS-DownloadTool";
+  var FALLBACK = {
+    tag: "v2.0.0",
+    size: "30 MB",
+    date: "2026-12-05",
+    url: "https://github.com/" + REPO + "/releases/latest"
+  };
+
+  /* Sticky nav shadow */
+  var nav = document.getElementById("nav");
+  function onScroll() {
+    if (window.scrollY > 8) nav.classList.add("scrolled");
+    else nav.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Screenshot tabs */
+  var image = document.getElementById("shotImage");
+  var title = document.getElementById("shotTitle");
+  var desc = document.getElementById("shotDesc");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".shot-tab"));
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      if (tab.getAttribute("aria-selected") === "true") return;
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+      tab.setAttribute("aria-selected", "true");
+
+      var nextSrc = tab.getAttribute("data-src");
+      image.classList.add("switching");
+      var preload = new Image();
+      preload.onload = function () {
+        image.src = nextSrc;
+        image.alt = "DomeOS 下载器 · " + tab.getAttribute("data-title") + "界面";
+        image.classList.remove("switching");
+      };
+      preload.onerror = function () { image.classList.remove("switching"); };
+      preload.src = nextSrc;
+
+      title.textContent = tab.getAttribute("data-title");
+      desc.textContent = tab.getAttribute("data-desc");
+    });
+  });
+
+  /* Reveal on scroll */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { observer.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Latest release */
+  function fmtDate(iso) {
+    if (!iso) return FALLBACK.date;
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return FALLBACK.date;
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function applyRelease(data) {
+    if (!data || !data.tag_name) return;
+    var tag = data.tag_name;
+    var assets = data.assets || [];
+    var setup = null;
+    for (var i = 0; i < assets.length; i++) {
+      if (/setup.*\.exe$/i.test(assets[i].name)) { setup = assets[i]; break; }
+    }
+    var size = setup ? (setup.size / 1048576).toFixed(0) + " MB" : FALLBACK.size;
+    var url = setup ? setup.browser_download_url : (data.html_url || FALLBACK.url);
+
+    document.getElementById("releaseTag").textContent = tag;
+    document.getElementById("releaseSize").textContent = size;
+    document.getElementById("releaseDate").textContent = fmtDate(data.published_at);
+    document.getElementById("downloadBtn").href = url;
+    document.getElementById("heroDownload").href = url;
+    document.getElementById("releaseNote").textContent = "最新版 " + tag + " · 下载自 GitHub Releases";
+  }
+
+  fetch("https://api.github.com/repos/" + REPO + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+    .then(applyRelease)
+    .catch(function () { /* keep static fallback */ });
+})();
+</script>
+</body>
+</html>
