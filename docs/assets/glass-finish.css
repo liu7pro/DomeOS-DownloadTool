@@ -1,0 +1,42 @@
+/* Liquid glass finish: surface paint only; existing spacing and geometry stay intact. */
+:is(.shot-frame, .shot-chip, .card, .product-card, .compare-panel, .thanks-card, .cta-panel, .hero-badge, .hero-note) {
+  -webkit-backdrop-filter: blur(24px) saturate(168%);
+  backdrop-filter: blur(24px) saturate(168%);
+  background-color: rgba(255, 255, 255, .045);
+  outline: 1px solid rgba(255, 255, 255, .16);
+  outline-offset: -1px;
+  transition: background-color .22s ease, outline-color .22s ease, box-shadow .22s ease;
+}
+:is(.shot-frame, .shot-chip, .card, .product-card, .compare-panel, .thanks-card, .cta-panel, .hero-badge, .hero-note):hover {
+  background-color: rgba(255, 255, 255, .075);
+  outline-color: rgba(255, 255, 255, .30);
+}
+html[data-color-mode="light"] :is(.shot-frame, .shot-chip, .card, .product-card, .compare-panel, .thanks-card, .cta-panel, .hero-badge, .hero-note) {
+  background-color: rgba(255, 255, 255, .20);
+  outline-color: rgba(255, 255, 255, .76);
+}
+html[data-color-mode="light"] :is(.shot-frame, .shot-chip, .card, .product-card, .compare-panel, .thanks-card, .cta-panel, .hero-badge, .hero-note):hover {
+  background-color: rgba(255, 255, 255, .32);
+  outline-color: rgba(255, 255, 255, .96);
+}
+
+/* 404 pages use the same glass material without changing their placement. */
+body > .wrap {
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, .055);
+  background-image: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.025) 52%, rgba(255,255,255,.07));
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 28px 76px -48px rgba(0,0,0,.76), inset 0 1px 0 rgba(255,255,255,.30);
+}
+body > .wrap a {
+  background-image: radial-gradient(180px circle at var(--glass-x, 22%) var(--glass-y, 0%), rgba(255,255,255,.42), transparent 72%), linear-gradient(135deg, var(--blue, #4aa8ff), var(--cyan, #9b8cff));
+}
+html[data-color-mode="light"] body > .wrap {
+  background-color: rgba(255, 255, 255, .28);
+  background-image: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.24) 52%, rgba(255,255,255,.5));
+  border-color: rgba(255,255,255,.86);
+  box-shadow: 0 28px 76px -48px rgba(30,55,90,.26), inset 0 1px 0 rgba(255,255,255,.96);
+}
+@media (prefers-reduced-motion: reduce) { :is(.shot-frame, .shot-chip, .card, .product-card, .compare-panel, .thanks-card, .cta-panel, .hero-badge, .hero-note) { transition: none; } }
