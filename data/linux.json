@@ -1,0 +1,248 @@
+{
+  "all": {
+    "name": "全部发行版",
+    "items": [
+      {
+        "name": "Ubuntu 26.04 LTS 桌面版 amd64",
+        "icon": "",
+        "icon_key": "download",
+        "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04-desktop-amd64.iso",
+        "size": "6.07 GB",
+        "page": "Ubuntu 官方发布站",
+        "filename": "ubuntu-26.04-desktop-amd64.iso"
+      },
+      {
+        "name": "Ubuntu 26.04 LTS 服务器版 amd64",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04-live-server-amd64.iso",
+        "size": "2.72 GB",
+        "page": "Ubuntu 官方发布站",
+        "filename": "ubuntu-26.04-live-server-amd64.iso"
+      },
+      {
+        "name": "Debian 13.8.0 DVD-1 amd64",
+        "icon": "",
+        "icon_key": "download",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.8.0-amd64-DVD-1.iso",
+        "size": "3.69 GB",
+        "page": "Debian 官方镜像",
+        "filename": "debian-13.8.0-amd64-DVD-1.iso"
+      },
+      {
+        "name": "Linux Mint 22 Cinnamon 64位",
+        "icon": "",
+        "icon_key": "star",
+        "url": "https://mirrors.edge.kernel.org/linuxmint/stable/22/linuxmint-22-cinnamon-64bit.iso",
+        "size": "2.71 GB",
+        "page": "Linux Mint 官方镜像",
+        "filename": "linuxmint-22-cinnamon-64bit.iso"
+      },
+      {
+        "name": "Arch Linux 最新滚动版 x86_64",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.edge.kernel.org/archlinux/iso/latest/archlinux-x86_64.iso",
+        "size": "1.24 GB",
+        "page": "Arch Linux 官方镜像",
+        "filename": "archlinux-x86_64.iso"
+      },
+      {
+        "name": "deepin 25.3.0 社区版 amd64",
+        "icon": "",
+        "icon_key": "star",
+        "url": "https://cdimage.deepin.com/releases/25.3.0/amd64/deepin-desktop-community-25.3.0-amd64.iso",
+        "size": "7.23 GB",
+        "page": "deepin 官方镜像站",
+        "filename": "deepin-desktop-community-25.3.0-amd64.iso"
+      },
+      {
+        "name": "Lingmo OS 26b08 标准版 amd64",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://sourceforge.net/projects/lingmo-os/files/release/iso/lithium/26b08/lingmoOS-5.0-unstable-26b08-desktop-amd64.iso/download",
+        "size": "3.29 GB",
+        "page": "Lingmo OS 官方 SourceForge",
+        "filename": "lingmoOS-5.0-unstable-26b08-desktop-amd64.iso"
+      },
+      {
+        "name": "统信 UOS V25 专业版 amd64",
+        "icon": "",
+        "icon_key": "grid",
+        "url": "https://cdimage-download.chinauos.com/desktop-professional/2500u1/release-update1/uos-desktop-25-professional-2500-amd64-202608.iso",
+        "size": "8.08 GB",
+        "page": "统信 UOS 官方镜像站",
+        "filename": "uos-desktop-25-professional-2500-amd64-202608.iso"
+      },
+      {
+        "name": "OpenHarmony 7.0 DAYU200 开发板 ROM",
+        "icon": "",
+        "icon_key": "tv",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/dayu200_standard_arm32_rom.tar.gz",
+        "size": "3.98 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-DAYU200-ROM.tar.gz"
+      },
+      {
+        "name": "OpenHarmony 7.0 DAYU600 开发板 ROM",
+        "icon": "",
+        "icon_key": "tv",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/dayu600_standard_arm32_rom.tar.gz",
+        "size": "5.60 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-DAYU600-ROM.tar.gz"
+      },
+      {
+        "name": "OpenHarmony 7.0 SDK Windows/Linux",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public.tar.gz",
+        "size": "3.38 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-SDK-windows_linux.tar.gz"
+      },
+      {
+        "name": "OpenHarmony 7.0 源码包",
+        "icon": "",
+        "icon_key": "download",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/code-v7.0-Release.tar.gz",
+        "size": "76.88 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-source.tar.gz"
+      }
+    ]
+  },
+  "ubuntu": {
+    "name": "Ubuntu",
+    "items": [
+      {
+        "name": "Ubuntu 26.04 LTS 桌面版 amd64",
+        "icon": "",
+        "icon_key": "download",
+        "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04-desktop-amd64.iso",
+        "size": "6.07 GB",
+        "page": "Ubuntu 官方发布站",
+        "filename": "ubuntu-26.04-desktop-amd64.iso"
+      },
+      {
+        "name": "Ubuntu 26.04 LTS 服务器版 amd64",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04-live-server-amd64.iso",
+        "size": "2.72 GB",
+        "page": "Ubuntu 官方发布站",
+        "filename": "ubuntu-26.04-live-server-amd64.iso"
+      }
+    ]
+  },
+  "debian": {
+    "name": "Debian",
+    "items": [
+      {
+        "name": "Debian 13.8.0 DVD-1 amd64",
+        "icon": "",
+        "icon_key": "download",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.8.0-amd64-DVD-1.iso",
+        "size": "3.69 GB",
+        "page": "Debian 官方镜像",
+        "filename": "debian-13.8.0-amd64-DVD-1.iso"
+      }
+    ]
+  },
+  "cn": {
+    "name": "国产系统",
+    "items": [
+      {
+        "name": "deepin 25.3.0 社区版 amd64",
+        "icon": "",
+        "icon_key": "star",
+        "url": "https://cdimage.deepin.com/releases/25.3.0/amd64/deepin-desktop-community-25.3.0-amd64.iso",
+        "size": "7.23 GB",
+        "page": "deepin 官方镜像站",
+        "filename": "deepin-desktop-community-25.3.0-amd64.iso"
+      },
+      {
+        "name": "Lingmo OS 26b08 标准版 amd64",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://sourceforge.net/projects/lingmo-os/files/release/iso/lithium/26b08/lingmoOS-5.0-unstable-26b08-desktop-amd64.iso/download",
+        "size": "3.29 GB",
+        "page": "Lingmo OS 官方 SourceForge",
+        "filename": "lingmoOS-5.0-unstable-26b08-desktop-amd64.iso"
+      },
+      {
+        "name": "统信 UOS V25 专业版 amd64",
+        "icon": "",
+        "icon_key": "grid",
+        "url": "https://cdimage-download.chinauos.com/desktop-professional/2500u1/release-update1/uos-desktop-25-professional-2500-amd64-202608.iso",
+        "size": "8.08 GB",
+        "page": "统信 UOS 官方镜像站",
+        "filename": "uos-desktop-25-professional-2500-amd64-202608.iso"
+      }
+    ]
+  },
+  "oh": {
+    "name": "OpenHarmony",
+    "items": [
+      {
+        "name": "OpenHarmony 7.0 DAYU200 开发板 ROM",
+        "icon": "",
+        "icon_key": "tv",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/dayu200_standard_arm32_rom.tar.gz",
+        "size": "3.98 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-DAYU200-ROM.tar.gz"
+      },
+      {
+        "name": "OpenHarmony 7.0 DAYU600 开发板 ROM",
+        "icon": "",
+        "icon_key": "tv",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/dayu600_standard_arm32_rom.tar.gz",
+        "size": "5.60 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-DAYU600-ROM.tar.gz"
+      },
+      {
+        "name": "OpenHarmony 7.0 SDK Windows/Linux",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public.tar.gz",
+        "size": "3.38 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-SDK-windows_linux.tar.gz"
+      },
+      {
+        "name": "OpenHarmony 7.0 源码包",
+        "icon": "",
+        "icon_key": "download",
+        "url": "https://repo.huaweicloud.com/openharmony/os/7.0-Release/code-v7.0-Release.tar.gz",
+        "size": "76.88 GB",
+        "page": "华为云 OpenHarmony 镜像站",
+        "filename": "OpenHarmony-7.0-source.tar.gz"
+      }
+    ]
+  },
+  "other": {
+    "name": "其他发行版",
+    "items": [
+      {
+        "name": "Linux Mint 22 Cinnamon 64位",
+        "icon": "",
+        "icon_key": "star",
+        "url": "https://mirrors.edge.kernel.org/linuxmint/stable/22/linuxmint-22-cinnamon-64bit.iso",
+        "size": "2.71 GB",
+        "page": "Linux Mint 官方镜像",
+        "filename": "linuxmint-22-cinnamon-64bit.iso"
+      },
+      {
+        "name": "Arch Linux 最新滚动版 x86_64",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.edge.kernel.org/archlinux/iso/latest/archlinux-x86_64.iso",
+        "size": "1.24 GB",
+        "page": "Arch Linux 官方镜像",
+        "filename": "archlinux-x86_64.iso"
+      }
+    ]
+  }
+}

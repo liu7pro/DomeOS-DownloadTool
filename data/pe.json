@@ -1,0 +1,325 @@
+{
+  "all": {
+    "name": "全部工具",
+    "items": [
+      {
+        "name": "微PE工具箱 2.3 64位（山东大学镜像）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.sdu.edu.cn/wepe/WePE_64_V2.3.exe",
+        "size": "227.6 MB",
+        "page": "微PE 官网 · 山大镜像",
+        "filename": "WePE_64_V2.3.exe"
+      },
+      {
+        "name": "微PE工具箱 2.3 32位（山东大学镜像）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.sdu.edu.cn/wepe/WePE_32_V2.3.exe",
+        "size": "182.6 MB",
+        "page": "微PE 官网 · 山大镜像",
+        "filename": "WePE_32_V2.3.exe"
+      },
+      {
+        "name": "微PE工具箱 2.3 64位（兰州大学镜像）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.lzu.edu.cn/wepe/WePE_64_V2.3.exe",
+        "size": "227.6 MB",
+        "page": "微PE 官网 · 兰大镜像",
+        "filename": "WePE_64_V2.3_lzu.exe"
+      },
+      {
+        "name": "微PE工具箱 1.3 64位（山东大学镜像）",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://mirrors.sdu.edu.cn/wepe/WePE_64_V1.3.exe",
+        "size": "196.7 MB",
+        "page": "微PE 官网 · 山大镜像",
+        "filename": "WePE_64_V1.3.exe"
+      },
+      {
+        "name": "FirPE V2.1.1 写入器（GitHub 分流）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://github.com/luyuanbo79/firpe/releases/download/v2.1.1/FirPE-V2.1.1.exe",
+        "size": "1.18 GB",
+        "page": "FirPE 官网 · GitHub 分流",
+        "filename": "FirPE-V2.1.1.exe"
+      },
+      {
+        "name": "FirPE V2.1.1 镜像（GitHub 分流）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://github.com/luyuanbo79/firpe/releases/download/v2.1.1/FirPE-V2.1.1.img",
+        "size": "1.16 GB",
+        "page": "FirPE 官网 · GitHub 分流",
+        "filename": "FirPE-V2.1.1.img"
+      },
+      {
+        "name": "FirPE V1.9.3 兼容版（GitHub 分流）",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://github.com/luyuanbo79/firpe/releases/download/v.1.9.3/FirPE-V1.9.3.exe",
+        "size": "1.16 GB",
+        "page": "FirPE 官网 · GitHub 分流",
+        "filename": "FirPE-V1.9.3.exe"
+      },
+      {
+        "name": "HotPE 2.8 客户端 V0.4",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://down.hotpe.top/d/Releases/HotPE_Client_V0.4.251209.7z",
+        "size": "80.9 MB",
+        "page": "HotPE 官方下载站",
+        "filename": "HotPE_Client_V0.4.251209.7z"
+      },
+      {
+        "name": "HotPE 2.8 安装器",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://down.hotpe.top/d/Releases/HotPE-V2.8.251018.exe",
+        "size": "1.03 GB",
+        "page": "HotPE 官方下载站",
+        "filename": "HotPE-V2.8.251018.exe"
+      },
+      {
+        "name": "HotPE 2.8 镜像",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://down.hotpe.top/d/Releases/HotPE-V2.8.251018.iso",
+        "size": "1.03 GB",
+        "page": "HotPE 官方下载站",
+        "filename": "HotPE-V2.8.251018.iso"
+      },
+      {
+        "name": "Ventoy 1.1.19 Windows 版",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+        "size": "15.9 MB",
+        "page": "Ventoy GitHub 官方发布",
+        "filename": "ventoy-1.1.19-windows.zip"
+      },
+      {
+        "name": "Ventoy 1.1.19 LiveCD 镜像",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-livecd.iso",
+        "size": "186.9 MB",
+        "page": "Ventoy GitHub 官方发布",
+        "filename": "ventoy-1.1.19-livecd.iso"
+      },
+      {
+        "name": "Edgeless Hub 2.32 聚合客户端",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://zfile.edgeless.top/d/Socket/Hub/Edgeless%20Hub_Beta_2.32.7z?sign=1fM189Ys5KlNwgh8YwqmRoVMF8VeUGyWTmqDyqD2UHc=:0",
+        "size": "约 75 MB",
+        "page": "Edgeless 官方下载站",
+        "filename": "Edgeless_Hub_Beta_2.32.7z"
+      },
+      {
+        "name": "优启通 v10.3.3.3 X86/X64 版",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://down.uqitong.com/uqt/uqtuefi.exe",
+        "size": "1.77 GB",
+        "page": "优启通官网 · X86/X64",
+        "filename": "uqtuefi_v10.3.3.3.exe"
+      },
+      {
+        "name": "优启通 ARM 中文版 v10.0.0.17",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://down.uqitong.com/ARMPE/ArmUqt.exe",
+        "size": "1.24 GB",
+        "page": "优启通 ARM 官网 · 中文版",
+        "filename": "ArmUqt_v10.0.0.17_cn.exe"
+      },
+      {
+        "name": "优启通 ARM 英文版 v10.0.0.17",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://down.uqitong.com/ARMPE/ArmUqt_EN.exe",
+        "size": "1.27 GB",
+        "page": "优启通 ARM 官网 · 英文版",
+        "filename": "ArmUqt_EN_v10.0.0.17.exe"
+      }
+    ]
+  },
+  "wepe": {
+    "name": "微PE",
+    "items": [
+      {
+        "name": "微PE工具箱 2.3 64位（山东大学镜像）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.sdu.edu.cn/wepe/WePE_64_V2.3.exe",
+        "size": "227.6 MB",
+        "page": "微PE 官网 · 山大镜像",
+        "filename": "WePE_64_V2.3.exe"
+      },
+      {
+        "name": "微PE工具箱 2.3 32位（山东大学镜像）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.sdu.edu.cn/wepe/WePE_32_V2.3.exe",
+        "size": "182.6 MB",
+        "page": "微PE 官网 · 山大镜像",
+        "filename": "WePE_32_V2.3.exe"
+      },
+      {
+        "name": "微PE工具箱 2.3 64位（兰州大学镜像）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://mirrors.lzu.edu.cn/wepe/WePE_64_V2.3.exe",
+        "size": "227.6 MB",
+        "page": "微PE 官网 · 兰大镜像",
+        "filename": "WePE_64_V2.3_lzu.exe"
+      },
+      {
+        "name": "微PE工具箱 1.3 64位（山东大学镜像）",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://mirrors.sdu.edu.cn/wepe/WePE_64_V1.3.exe",
+        "size": "196.7 MB",
+        "page": "微PE 官网 · 山大镜像",
+        "filename": "WePE_64_V1.3.exe"
+      }
+    ]
+  },
+  "firpe": {
+    "name": "FirPE",
+    "items": [
+      {
+        "name": "FirPE V2.1.1 写入器（GitHub 分流）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://github.com/luyuanbo79/firpe/releases/download/v2.1.1/FirPE-V2.1.1.exe",
+        "size": "1.18 GB",
+        "page": "FirPE 官网 · GitHub 分流",
+        "filename": "FirPE-V2.1.1.exe"
+      },
+      {
+        "name": "FirPE V2.1.1 镜像（GitHub 分流）",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://github.com/luyuanbo79/firpe/releases/download/v2.1.1/FirPE-V2.1.1.img",
+        "size": "1.16 GB",
+        "page": "FirPE 官网 · GitHub 分流",
+        "filename": "FirPE-V2.1.1.img"
+      },
+      {
+        "name": "FirPE V1.9.3 兼容版（GitHub 分流）",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://github.com/luyuanbo79/firpe/releases/download/v.1.9.3/FirPE-V1.9.3.exe",
+        "size": "1.16 GB",
+        "page": "FirPE 官网 · GitHub 分流",
+        "filename": "FirPE-V1.9.3.exe"
+      }
+    ]
+  },
+  "hotpe": {
+    "name": "HotPE",
+    "items": [
+      {
+        "name": "HotPE 2.8 客户端 V0.4",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://down.hotpe.top/d/Releases/HotPE_Client_V0.4.251209.7z",
+        "size": "80.9 MB",
+        "page": "HotPE 官方下载站",
+        "filename": "HotPE_Client_V0.4.251209.7z"
+      },
+      {
+        "name": "HotPE 2.8 安装器",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://down.hotpe.top/d/Releases/HotPE-V2.8.251018.exe",
+        "size": "1.03 GB",
+        "page": "HotPE 官方下载站",
+        "filename": "HotPE-V2.8.251018.exe"
+      },
+      {
+        "name": "HotPE 2.8 镜像",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://down.hotpe.top/d/Releases/HotPE-V2.8.251018.iso",
+        "size": "1.03 GB",
+        "page": "HotPE 官方下载站",
+        "filename": "HotPE-V2.8.251018.iso"
+      }
+    ]
+  },
+  "ventoy": {
+    "name": "Ventoy",
+    "items": [
+      {
+        "name": "Ventoy 1.1.19 Windows 版",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+        "size": "15.9 MB",
+        "page": "Ventoy GitHub 官方发布",
+        "filename": "ventoy-1.1.19-windows.zip"
+      },
+      {
+        "name": "Ventoy 1.1.19 LiveCD 镜像",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-livecd.iso",
+        "size": "186.9 MB",
+        "page": "Ventoy GitHub 官方发布",
+        "filename": "ventoy-1.1.19-livecd.iso"
+      }
+    ]
+  },
+  "edgeless": {
+    "name": "Edgeless",
+    "items": [
+      {
+        "name": "Edgeless Hub 2.32 聚合客户端",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://zfile.edgeless.top/d/Socket/Hub/Edgeless%20Hub_Beta_2.32.7z?sign=1fM189Ys5KlNwgh8YwqmRoVMF8VeUGyWTmqDyqD2UHc=:0",
+        "size": "约 75 MB",
+        "page": "Edgeless 官方下载站",
+        "filename": "Edgeless_Hub_Beta_2.32.7z"
+      }
+    ]
+  },
+  "uqitong": {
+    "name": "优启通",
+    "items": [
+      {
+        "name": "优启通 v10.3.3.3 X86/X64 版",
+        "icon": "",
+        "icon_key": "flash",
+        "url": "https://down.uqitong.com/uqt/uqtuefi.exe",
+        "size": "1.77 GB",
+        "page": "优启通官网 · X86/X64",
+        "filename": "uqtuefi_v10.3.3.3.exe"
+      },
+      {
+        "name": "优启通 ARM 中文版 v10.0.0.17",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://down.uqitong.com/ARMPE/ArmUqt.exe",
+        "size": "1.24 GB",
+        "page": "优启通 ARM 官网 · 中文版",
+        "filename": "ArmUqt_v10.0.0.17_cn.exe"
+      },
+      {
+        "name": "优启通 ARM 英文版 v10.0.0.17",
+        "icon": "",
+        "icon_key": "settings",
+        "url": "https://down.uqitong.com/ARMPE/ArmUqt_EN.exe",
+        "size": "1.27 GB",
+        "page": "优启通 ARM 官网 · 英文版",
+        "filename": "ArmUqt_EN_v10.0.0.17.exe"
+      }
+    ]
+  }
+}
