@@ -1,6 +1,8 @@
 /* DomeOS 下载器 · 页面专属样式
    复用 DomeOS 系列官网的设计令牌与组件，仅补充本页特有区块 */
 
+html { overflow-x: clip; }
+
 /* 首屏标题略收窄，保证「DomeOS 下载器」单行展示 */
 .hero h1 {
   font-size: clamp(42px, 5.6vw, 72px);
@@ -58,8 +60,7 @@
 
 .gallery-shell .shot-frame { box-shadow: none; }
 .gallery-screen { aspect-ratio: 1360 / 860; }
-.gallery-screen img.shot-img { opacity: 1; transition: opacity .2s ease; }
-.gallery-screen img.shot-img.switching { opacity: 0; }
+.gallery-screen img.shot-img { opacity: 1; }
 
 /* 下载面板 */
 .download-panel { align-items: center; }

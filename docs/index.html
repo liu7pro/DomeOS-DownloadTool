@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="assets/evolve.css" />
 <link rel="stylesheet" href="assets/glass-finish.css" />
 <link rel="stylesheet" href="assets/nav-unify.css" />
-<link rel="stylesheet" href="assets/site.css" />
+<link rel="stylesheet" href="assets/site.css?v=2" />
 </head>
 <body>
 
@@ -387,22 +387,17 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.shot-tab'));
 
   tabs.forEach(function (tab) {
+    /* 预加载全部截图，切换时直接替换，避免出现黑场 */
+    var preload = new Image();
+    preload.src = tab.getAttribute('data-src');
+
     tab.addEventListener('click', function () {
       if (tab.getAttribute('aria-selected') === 'true') return;
       tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
       tab.setAttribute('aria-selected', 'true');
 
-      var nextSrc = tab.getAttribute('data-src');
-      image.classList.add('switching');
-      var preload = new Image();
-      preload.onload = function () {
-        image.src = nextSrc;
-        image.alt = 'DomeOS 下载器 · ' + tab.getAttribute('data-title') + '界面';
-        image.classList.remove('switching');
-      };
-      preload.onerror = function () { image.classList.remove('switching'); };
-      preload.src = nextSrc;
-
+      image.src = tab.getAttribute('data-src');
+      image.alt = 'DomeOS 下载器 · ' + tab.getAttribute('data-title') + '界面';
       title.textContent = tab.getAttribute('data-title');
       desc.textContent = tab.getAttribute('data-desc');
     });
